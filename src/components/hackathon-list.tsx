@@ -22,7 +22,8 @@ export function HackathonList() {
     ? DATA.hackathons.filter(isFeatured)
     : DATA.hackathons.slice(0, 4);
   const rest = DATA.hackathons.filter((h) => !featured.includes(h));
-  const shown = expanded ? [...featured, ...rest] : featured;
+  // Expanded keeps the data's chronological order (newest first).
+  const shown = expanded ? DATA.hackathons : featured;
 
   return (
     <div className="flex flex-col gap-2">
@@ -34,9 +35,7 @@ export function HackathonList() {
           <BlurFade
             key={project.title + project.dates}
             delay={
-              id < featured.length
-                ? BLUR_FADE_DELAY * 15 + id * 0.05
-                : (id - featured.length) * 0.03
+              expanded ? id * 0.03 : BLUR_FADE_DELAY * 15 + id * 0.05
             }
           >
             <HackathonCard
