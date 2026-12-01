@@ -243,3 +243,10 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
   font-weight: 800;
   letter-spacing: -0.02em;
 }
+
+/* Work tiles stay hidden until WorkReveal animates them in */
+@media (prefers-reduced-motion: no-preference) {
+  [data-work-reveal] > :not([data-revealed]) {
+    opacity: 0;
+  }
+}

@@ -1,4 +1,5 @@
 import { fontInstrument, fontRaleway } from "@/components/case-study-fonts";
+import { WorkReveal } from "@/components/work-reveal";
 import {
   CASE_STUDIES,
   caseStudyHref,
@@ -233,7 +234,7 @@ export function WorkBento() {
     : Math.max(2, rowsFor(LABEL + projectCount * MINI));
 
   return (
-    <div
+    <WorkReveal
       className={cn(
         "grid grid-cols-1 gap-3 sm:auto-rows-[158px] sm:grid-cols-6",
         fontInstrument.variable
@@ -259,6 +260,6 @@ export function WorkBento() {
           rows={2}
         />
       ))}
-    </div>
+    </WorkReveal>
   );
 }

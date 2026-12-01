@@ -79,9 +79,7 @@ export default function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 5}>
             <h2 className="text-xl font-bold">Work</h2>
           </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 6}>
-            <WorkBento />
-          </BlurFade>
+          <WorkBento />
         </section>
         <section id="experience">
           <div className="flex min-h-0 flex-col gap-y-3">
