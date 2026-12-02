@@ -1,14 +1,25 @@
-import { Instrument_Serif, Raleway } from "next/font/google";
+import localFont from "next/font/local";
 
-// Heading fonts borrowed from the original presentation decks
-export const fontRaleway = Raleway({
-  subsets: ["latin"],
+// Heading fonts borrowed from the original presentation decks. Self-hosted
+// for the same reason as the fonts in app/layout.tsx.
+export const fontRaleway = localFont({
+  src: "../app/fonts/Raleway-Variable.woff2",
+  weight: "100 900",
   variable: "--font-raleway",
 });
 
-export const fontInstrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+export const fontInstrument = localFont({
+  src: [
+    {
+      path: "../app/fonts/InstrumentSerif-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../app/fonts/InstrumentSerif-Italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
   variable: "--font-instrument",
 });

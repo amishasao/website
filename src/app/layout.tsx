@@ -4,22 +4,24 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans, Sedgwick_Ave_Display } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const fontSans = FontSans({
-  subsets: ["latin"],
+// All fonts are self-hosted (Latin subset). With next/font/google, Vercel
+// builds could get different font class names in the HTML and the CSS, which
+// left every font unset in production.
+const fontSans = localFont({
+  src: "./fonts/Inter-Variable.woff2",
+  weight: "100 900",
   variable: "--font-sans",
 });
 
-const fontDisplay = Sedgwick_Ave_Display({
-  subsets: ["latin"],
+const fontDisplay = localFont({
+  src: "./fonts/SedgwickAveDisplay-Regular.woff2",
   weight: "400",
   variable: "--font-display",
 });
 
-// Not in next/font/google's list for Next 14, so it's self-hosted
 const fontHeading = localFont({
   src: "./fonts/MomoTrustSans-Variable.woff2",
   weight: "400 800",
