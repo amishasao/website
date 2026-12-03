@@ -66,22 +66,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
   },
   {
-    slug: "attune",
-    name: "ATTUNE",
-    title: "ATTUNE: A Sixth Sense for Conversation",
-    summary:
-      "Designing a real-time conversational awareness app inspired by nunchi, the Korean art of reading the room, at FigBuild 2026.",
-    dates: "March 2026",
-    image: "/case-studies/attune/cover.jpg",
-    deck: "https://www.figma.com/design/ZCfR7YM7K8049JRZOArAqJ/Nunchi-Prototype?node-id=56-426",
-    tagline: "Reading the room, in real time",
-    role: "User researcher & product designer",
-    outcome:
-      "Presented at FigBuild 2026. Feedback from the popular vote now shapes my newer projects.",
-    highlight: "FigBuild 2026",
-    // ATTUNE has its own hand-built tile in work-bento.tsx
-  },
-  {
     slug: "hackgt-13",
     name: "HackGT 13 Website",
     title: "HackGT 13: Designing a Seaside Market Website",

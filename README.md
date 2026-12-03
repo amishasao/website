@@ -41,7 +41,7 @@ Everything on the homepage comes from two data files. Add an entry and the layou
 2. Copy [`src/app/work/_template/`](./src/app/work/_template/page.tsx) to `src/app/work/<slug>/` and set `SLUG` at the top to match.
 3. Put the cover and other images in `public/case-studies/<slug>/`.
 
-The homepage tile, the `/work` page and the "Next" link at the bottom of each case study update automatically. Tiles appear in the same order as `CASE_STUDIES`. The first three fill the zigzag grid, and any more pair up below it.
+The homepage tile, the `/work` page and the "Next" link at the bottom of each case study update automatically. Tiles appear in the same order as `CASE_STUDIES`, so to rearrange them, reorder the entries in that array. With four case studies the grid zigzags: 1st wide, 2nd narrow, 3rd narrow, 4th wide, with Other work full width below. With three, Other work sits beside the 3rd. Any beyond four pair up in halves. The ATTUNE tile is designed for a narrow slot and the Blank Slate tile for a wide one; photo tiles fit either.
 
 # Getting Started Locally
 
