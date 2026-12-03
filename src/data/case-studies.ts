@@ -44,26 +44,25 @@ export const DEFAULT_TILE: CaseStudyTile = {
 // Order matches the tiles on the homepage
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    slug: "inner-hues",
-    name: "Inner Hues",
-    title: "Inner Hues: Making Art a Judgment-Free Form of Self-Care",
+    slug: "blank-slate",
+    name: "Blank Slate",
+    title: "Blank Slate: Connecting Small Food Businesses with Student Designers",
     summary:
-      "A user research and prototyping case study from the Bits of Good Design Bootcamp, exploring how to lower the barriers that stop people from making art.",
-    dates: "Jan 2026 - Apr 2026",
-    image: "/case-studies/inner-hues/cover.jpg",
-    deck: "https://www.figma.com/deck/HMI3kdMZ9WiTGYcFp7GaxW",
-    tagline:
-      "A judgment-free digital art space that makes creative self-care feel approachable.",
-    role: "User researcher & product designer",
+      "A semester-long HCI project at Georgia Tech, taking a two-sided design marketplace from interviews and task analysis to a tested high-fidelity prototype.",
+    dates: "Fall 2026",
+    image: "/case-studies/blank-slate/cover.jpg",
+    deck: "https://www.figma.com/design/vHIGfpAnUepC43XXKuKSy7/Prototypes?node-id=204-566",
+    tagline: "Matching small food businesses with student designers.",
+    role: "UX designer & researcher",
     outcome:
-      "Research with 15 survey responses and 4 interviews led to 3 usability-driven iterations, presented as a live demo at the Bits of Good bootcamp.",
-    highlight: "15 surveys · 4 interviews · 3 tested iterations",
+      "Research with 6 interviews and 10 surveys led to a high-fidelity prototype, tested with 3 participants and revised around their feedback.",
+    highlight: "6 interviews · 10 surveys · 3 tests",
+    // Periwinkle from the Blank Slate deck
     tile: {
-      band: "#f3f1e6",
-      ink: "#2d2a31",
-      roleChip: { bg: "#2d2a31", ink: "#faf6ec" },
-      highlightChip: { bg: "#c94f37", ink: "#ffffff" },
-      font: "instrument",
+      band: "#eef0ff",
+      ink: "#16162a",
+      roleChip: { bg: "#16162a", ink: "#f4f4fd" },
+      highlightChip: { bg: "#5b5fe9", ink: "#ffffff" },
     },
   },
   {
@@ -102,6 +101,29 @@ export const CASE_STUDIES: CaseStudy[] = [
       ink: "#5a2e14",
       roleChip: { bg: "#8a4b24", ink: "#fff3e4" },
       highlightChip: { bg: "#2f6f86", ink: "#ffffff" },
+    },
+  },
+  {
+    slug: "inner-hues",
+    name: "Inner Hues",
+    title: "Inner Hues: Making Art a Judgment-Free Form of Self-Care",
+    summary:
+      "A user research and prototyping case study from the Bits of Good Design Bootcamp, exploring how to lower the barriers that stop people from making art.",
+    dates: "Jan 2026 - Apr 2026",
+    image: "/case-studies/inner-hues/cover.jpg",
+    deck: "https://www.figma.com/deck/HMI3kdMZ9WiTGYcFp7GaxW",
+    tagline:
+      "A judgment-free digital art space that makes creative self-care feel approachable.",
+    role: "User researcher & product designer",
+    outcome:
+      "Research with 15 survey responses and 4 interviews led to 3 usability-driven iterations, presented as a live demo at the Bits of Good bootcamp.",
+    highlight: "15 surveys · 4 interviews · 3 tested iterations",
+    tile: {
+      band: "#f3f1e6",
+      ink: "#2d2a31",
+      roleChip: { bg: "#2d2a31", ink: "#faf6ec" },
+      highlightChip: { bg: "#c94f37", ink: "#ffffff" },
+      font: "instrument",
     },
   },
 ];

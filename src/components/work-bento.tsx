@@ -1,4 +1,8 @@
-import { fontInstrument, fontRaleway } from "@/components/case-study-fonts";
+import {
+  fontBricolage,
+  fontInstrument,
+  fontRaleway,
+} from "@/components/case-study-fonts";
 import { WorkReveal } from "@/components/work-reveal";
 import {
   CASE_STUDIES,
@@ -170,9 +174,84 @@ function AttuneTile({ study, span, rows }: TileProps) {
   );
 }
 
+// The Blank Slate mark: two rings with the overlap filled in
+function BlankSlateMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 66 40" aria-hidden className={className}>
+      <defs>
+        <clipPath id="bs-left">
+          <circle cx="22" cy="20" r="15" />
+        </clipPath>
+      </defs>
+      <circle cx="44" cy="20" r="15" fill="currentColor" clipPath="url(#bs-left)" />
+      <circle cx="22" cy="20" r="15" fill="none" stroke="currentColor" strokeWidth="5" />
+      <circle cx="44" cy="20" r="15" fill="none" stroke="currentColor" strokeWidth="5" />
+    </svg>
+  );
+}
+
+// Dark take on the deck's lavender ombre, with one screen from each side of
+// the marketplace leaning out of the corner
+function BlankSlateTile({ study, span, rows }: TileProps) {
+  return (
+    <Link
+      href={caseStudyHref(study.slug)}
+      style={rowsStyle(rows)}
+      className={cn(
+        tile,
+        "min-h-[300px] justify-between p-5 sm:min-h-0",
+        "bg-[radial-gradient(ellipse_70%_90%_at_100%_100%,#7b80f3_0%,transparent_62%),radial-gradient(ellipse_55%_70%_at_80%_0%,#3f43c9_0%,transparent_65%),linear-gradient(140deg,#0e0e22,#1c1c48)]",
+        SPAN[span],
+        rowSpan
+      )}
+    >
+      <GoArrow className="bg-white/15" />
+      <div className="relative z-10 flex items-center gap-2 text-[#c9caff]">
+        <BlankSlateMark className="h-5 w-auto" />
+        <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-white/60">
+          Case study · {study.dates}
+        </span>
+      </div>
+      <div className="pointer-events-none absolute -bottom-[3%] -right-[6%] z-0 flex items-end gap-2.5 sm:-right-[3%]">
+        <Image
+          src="/case-studies/blank-slate/owner/swipe.jpg"
+          alt=""
+          width={402}
+          height={874}
+          sizes="140px"
+          className="hidden w-[114px] -rotate-[8deg] rounded-[18px] shadow-[0_16px_36px_rgba(8,8,30,0.55)] transition duration-500 group-hover/tile:-translate-y-2 group-hover/tile:-rotate-[11deg] motion-reduce:transition-none sm:block"
+        />
+        <Image
+          src="/case-studies/blank-slate/designer/live-draft.jpg"
+          alt=""
+          width={402}
+          height={874}
+          sizes="140px"
+          className="mb-10 w-[106px] rotate-[7deg] rounded-[18px] shadow-[0_16px_36px_rgba(8,8,30,0.55)] transition duration-500 group-hover/tile:-translate-y-3 group-hover/tile:rotate-[10deg] motion-reduce:transition-none sm:w-[114px]"
+        />
+      </div>
+      <div className="relative z-10 flex max-w-[60%] flex-col gap-2 sm:max-w-[48%]">
+        <h3 className="font-[family-name:var(--font-bricolage)] text-[34px] font-extrabold leading-[0.95] tracking-[-0.03em] text-white">
+          Blank <span className="text-[#c9caff]">Slate</span>
+        </h3>
+        <p className="text-[13px] leading-snug text-white/75">{study.tagline}</p>
+        <div className="mt-1 flex flex-wrap gap-1.5">
+          <span className={cn(chip, "whitespace-nowrap bg-white/[0.12] text-white ring-1 ring-white/20")}>
+            {study.role}
+          </span>
+          <span className={cn(chip, "whitespace-nowrap bg-[#c9caff] text-[#16162a]")}>
+            {study.highlight}
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 // Case studies that need a one-off tile; everything else uses PhotoTile
 const CUSTOM_TILES: Record<string, (props: TileProps) => React.ReactNode> = {
   attune: AttuneTile,
+  "blank-slate": BlankSlateTile,
 };
 
 function CaseStudyTile(props: TileProps) {
@@ -226,9 +305,12 @@ function OtherWork({ full, rows }: { full: boolean; rows: number }) {
 export function WorkBento() {
   const [first, second, third, ...more] = CASE_STUDIES;
   const projectCount = DATA.projects.length;
+  const [fourth, ...rest] = more;
 
-  // Other work sits beside the third case study; without one it goes full width
-  const otherFull = !third;
+  // With four case studies both rows zigzag (wide/narrow, then narrow/wide)
+  // and Other work drops to a full-width strip below. With fewer, Other work
+  // sits beside the third case study, or goes full width without one.
+  const otherFull = !third || !!fourth;
   const otherRows = otherFull
     ? rowsFor(LABEL + Math.ceil(projectCount / 3) * MINI)
     : Math.max(2, rowsFor(LABEL + projectCount * MINI));
@@ -237,29 +319,40 @@ export function WorkBento() {
     <WorkReveal
       className={cn(
         "grid grid-cols-1 gap-3 sm:auto-rows-[158px] sm:grid-cols-6",
-        fontInstrument.variable
+        fontInstrument.variable,
+        fontBricolage.variable
       )}
     >
       {first && (
         <CaseStudyTile study={first} span={second ? "wide" : "full"} rows={2} />
       )}
       {second && <CaseStudyTile study={second} span="narrow" rows={2} />}
-      {projectCount > 0 && <OtherWork full={otherFull} rows={otherRows} />}
-      {third && (
-        <CaseStudyTile
-          study={third}
-          span={projectCount > 0 ? "wide" : "full"}
-          rows={projectCount > 0 ? otherRows : 2}
-        />
+      {fourth ? (
+        <>
+          <CaseStudyTile study={third} span="narrow" rows={2} />
+          <CaseStudyTile study={fourth} span="wide" rows={2} />
+          {rest.map((study, i) => (
+            <CaseStudyTile
+              key={study.slug}
+              study={study}
+              span={i === rest.length - 1 && rest.length % 2 === 1 ? "full" : "half"}
+              rows={2}
+            />
+          ))}
+          {projectCount > 0 && <OtherWork full rows={otherRows} />}
+        </>
+      ) : (
+        <>
+          {projectCount > 0 && <OtherWork full={otherFull} rows={otherRows} />}
+          {third && (
+            <CaseStudyTile
+              study={third}
+              span={projectCount > 0 ? "wide" : "full"}
+              rows={projectCount > 0 ? otherRows : 2}
+            />
+          )}
+        </>
       )}
-      {more.map((study, i) => (
-        <CaseStudyTile
-          key={study.slug}
-          study={study}
-          span={i === more.length - 1 && more.length % 2 === 1 ? "full" : "half"}
-          rows={2}
-        />
-      ))}
     </WorkReveal>
   );
 }

@@ -244,6 +244,29 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
   letter-spacing: -0.02em;
 }
 
+.cs-blank-slate {
+  --cs-heading: #16162a;
+  --cs-accent: #5b5fe9;
+  --cs-panel: #f1f2fd;
+  --cs-line: #e2e3f7;
+  /* The deck's lavender washes, pooling in the right-hand corners */
+  --cs-ombre: radial-gradient(ellipse 70% 80% at 100% 0%, #d4d5ff 0%, transparent 70%),
+    radial-gradient(ellipse 60% 70% at 100% 100%, #aeb0fa 0%, transparent 70%),
+    linear-gradient(#f7f7fd, #f7f7fd);
+  --cs-ombre-strong: radial-gradient(ellipse 60% 90% at 100% 100%, #9ea1f7 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 85% 0%, #c9caff 0%, transparent 70%),
+    linear-gradient(#f4f4fd, #f4f4fd);
+}
+.dark .cs-blank-slate {
+  --cs-heading: #eef0ff;
+  --cs-accent: #9a9df7;
+}
+.cs-blank-slate .cs-h2 {
+  font-family: var(--font-bricolage), var(--font-sans), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
 /* Work tiles stay hidden until WorkReveal animates them in */
 @media (prefers-reduced-motion: no-preference) {
   [data-work-reveal] > :not([data-revealed]) {

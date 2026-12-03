@@ -23,3 +23,10 @@ export const fontInstrument = localFont({
   ],
   variable: "--font-instrument",
 });
+
+// Chunky display face for Blank Slate's tile and headings
+export const fontBricolage = localFont({
+  src: "../app/fonts/BricolageGrotesque-Variable.woff2",
+  weight: "400 800",
+  variable: "--font-bricolage",
+});
