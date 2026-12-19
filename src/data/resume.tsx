@@ -1,11 +1,5 @@
 import { Icons } from "@/components/icons";
-import {
-  GraduationCap,
-  HomeIcon,
-  Briefcase,
-  Mail,
-  Rocket,
-} from "lucide-react";
+import { GraduationCap, HomeIcon, Briefcase, Mail, Rocket } from "lucide-react";
 
 export const DATA = {
   name: "Amisha Sao",
@@ -84,7 +78,7 @@ export const DATA = {
         url: "mailto:asao6@gatech.edu",
         icon: Icons.email,
 
-        navbar: false,
+        navbar: true,
       },
     },
   },
@@ -95,7 +89,7 @@ export const DATA = {
       href: "https://hexlabs.org/",
       badges: [],
       location: "Atlanta, Georgia",
-      title: "Tech Team Director",
+      title: "Product Designer",
       logoUrl: "/hexlabs.jpg",
       start: "November 2024",
       end: "Current",
