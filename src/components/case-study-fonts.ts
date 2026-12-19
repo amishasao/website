@@ -30,3 +30,10 @@ export const fontBricolage = localFont({
   weight: "400 800",
   variable: "--font-bricolage",
 });
+
+// Rounded display face from the CopyCat deck
+export const fontLilita = localFont({
+  src: "../app/fonts/LilitaOne-Regular.woff2",
+  weight: "400",
+  variable: "--font-lilita",
+});

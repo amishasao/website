@@ -267,6 +267,21 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
   letter-spacing: -0.03em;
 }
 
+.cs-copycat {
+  --cs-heading: #02283a;
+  --cs-accent: #0061b8;
+  --cs-panel: #fff6e3;
+  --cs-line: #f1e3bf;
+}
+.dark .cs-copycat {
+  --cs-heading: #fff6e3;
+  --cs-accent: #7fb6ea;
+}
+.cs-copycat .cs-h2 {
+  font-family: var(--font-lilita), var(--font-sans), sans-serif;
+  font-weight: 400;
+}
+
 /* Work tiles stay hidden until WorkReveal animates them in */
 @media (prefers-reduced-motion: no-preference) {
   [data-work-reveal] > :not([data-revealed]) {

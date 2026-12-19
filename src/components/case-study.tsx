@@ -183,7 +183,7 @@ export function CaseStudyFooter({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
         >
-          View the original presentation in Figma
+          {study.deckLabel ?? "View the original presentation in Figma"}
           <ArrowUpRight className="size-3.5" />
         </Link>
         <Link

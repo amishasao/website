@@ -9,7 +9,7 @@ export type CaseStudyTile = {
   roleChip: { bg: string; ink: string };
   highlightChip: { bg: string; ink: string };
   // Heading style for the tile title; defaults to the site's heading font
-  font?: "heading" | "instrument";
+  font?: "heading" | "instrument" | "lilita";
 };
 
 export type CaseStudy = {
@@ -22,6 +22,8 @@ export type CaseStudy = {
   // Cover image: used on the tile and for link previews
   image: string;
   deck: string;
+  // Footer text for the deck link; defaults to the original presentation
+  deckLabel?: string;
   // One line about the product itself, for the homepage tile
   tagline: string;
   role: string;
@@ -66,22 +68,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
   },
   {
-    slug: "attune",
-    name: "ATTUNE",
-    title: "ATTUNE: A Sixth Sense for Conversation",
-    summary:
-      "Designing a real-time conversational awareness app inspired by nunchi, the Korean art of reading the room, at FigBuild 2026.",
-    dates: "March 2026",
-    image: "/case-studies/attune/cover.jpg",
-    deck: "https://www.figma.com/design/ZCfR7YM7K8049JRZOArAqJ/Nunchi-Prototype?node-id=56-426",
-    tagline: "Reading the room, in real time",
-    role: "User researcher & product designer",
-    outcome:
-      "Presented at FigBuild 2026. Feedback from the popular vote now shapes my newer projects.",
-    highlight: "FigBuild 2026",
-    // ATTUNE has its own hand-built tile in work-bento.tsx
-  },
-  {
     slug: "hackgt-13",
     name: "HackGT 13 Website",
     title: "HackGT 13: Designing a Seaside Market Website",
@@ -101,6 +87,30 @@ export const CASE_STUDIES: CaseStudy[] = [
       ink: "#5a2e14",
       roleChip: { bg: "#8a4b24", ink: "#fff3e4" },
       highlightChip: { bg: "#2f6f86", ink: "#ffffff" },
+    },
+  },
+  {
+    slug: "copycat",
+    name: "CopyCat",
+    title: "Modernizing CopyCat: Accessible ASL Learning Game Onboarding",
+    summary:
+      "A Mobile & Ubiquitous Computing project at Georgia Tech, taking ASL-first onboarding from wireframes to a working Unity build, so young Deaf children can set up a camera-based sign language game without relying on text.",
+    dates: "Fall 2026",
+    image: "/case-studies/copycat/cover.jpg",
+    deck: "https://www.figma.com/proto/oqFUaUefQaJLs84WJWW74S/Onboarding-Figma-Prototype?node-id=22-3291&viewport=705%2C175%2C0.21&t=mYIj1lJGS3507Dug-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=22%3A3291&page-id=0%3A1",
+    deckLabel: "Try the Figma prototype",
+    tagline: "ASL-first onboarding for a sign language learning game for kids 5-10.",
+    role: "Mid-fi UI & usability testing",
+    outcome:
+      "Took the onboarding from a Figma prototype to a working Unity build with live face, hand and body tracking. 4/4 participants completed the Figma onboarding (average SUS score of 75.6, against a benchmark of 68), and Unity testers completed 23 of 24 tracking tasks.",
+    highlight: "SUS 75.6 · Built in Unity",
+    // Cream, navy and teal from the CopyCat deck
+    tile: {
+      band: "#fff6e3",
+      ink: "#02283a",
+      roleChip: { bg: "#02283a", ink: "#fff6e3" },
+      highlightChip: { bg: "#68b8b4", ink: "#02283a" },
+      font: "lilita",
     },
   },
   {
@@ -125,6 +135,22 @@ export const CASE_STUDIES: CaseStudy[] = [
       highlightChip: { bg: "#c94f37", ink: "#ffffff" },
       font: "instrument",
     },
+  },
+  {
+    slug: "attune",
+    name: "ATTUNE",
+    title: "ATTUNE: A Sixth Sense for Conversation",
+    summary:
+      "Designing a real-time conversational awareness app inspired by nunchi, the Korean art of reading the room, at FigBuild 2026.",
+    dates: "March 2026",
+    image: "/case-studies/attune/cover.jpg",
+    deck: "https://www.figma.com/design/ZCfR7YM7K8049JRZOArAqJ/Nunchi-Prototype?node-id=56-426",
+    tagline: "Reading the room, in real time",
+    role: "User researcher & product designer",
+    outcome:
+      "Presented at FigBuild 2026. Feedback from the popular vote now shapes my newer projects.",
+    highlight: "FigBuild 2026",
+    // ATTUNE has its own hand-built tile in work-bento.tsx
   },
 ];
 

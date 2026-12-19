@@ -1,6 +1,7 @@
 import {
   fontBricolage,
   fontInstrument,
+  fontLilita,
   fontRaleway,
 } from "@/components/case-study-fonts";
 import { WorkReveal } from "@/components/work-reveal";
@@ -105,6 +106,10 @@ function PhotoTile({ study, span, rows }: TileProps) {
           <h3 className="font-[family-name:var(--font-instrument)] text-[32px] italic leading-none">
             {study.name}
           </h3>
+        ) : colors.font === "lilita" ? (
+          <h3 className="font-[family-name:var(--font-lilita)] text-[26px] leading-tight">
+            {study.name}
+          </h3>
         ) : (
           <h3 className="font-heading text-[22px] font-bold leading-tight tracking-tight">
             {study.name}
@@ -160,7 +165,11 @@ function AttuneTile({ study, span, rows }: TileProps) {
         width={801}
         height={1472}
         sizes="(min-width: 640px) 130px, 40vw"
-        className="absolute -bottom-[26%] -right-[8%] w-[42%] rotate-[10deg] rounded-[14px] shadow-[0_10px_24px_rgba(30,40,45,0.35)] transition duration-500 group-hover/tile:-translate-y-2 group-hover/tile:rotate-6 motion-reduce:transition-none sm:-right-[14%] sm:w-[62%]"
+        className={cn(
+          "absolute -bottom-[26%] -right-[8%] w-[42%] rotate-[10deg] rounded-[14px] shadow-[0_10px_24px_rgba(30,40,45,0.35)] transition duration-500 group-hover/tile:-translate-y-2 group-hover/tile:rotate-6 motion-reduce:transition-none",
+          // Keep the heatmap about the same size whatever the tile's width
+          span === "narrow" ? "sm:-right-[14%] sm:w-[62%]" : "sm:-right-[3%] sm:w-[38%]"
+        )}
       />
       <div className="relative z-10 flex max-w-[52%] flex-col gap-1.5">
         <span className="text-[13px] font-semibold leading-snug text-[#1c272d]">
@@ -259,14 +268,24 @@ function CaseStudyTile(props: TileProps) {
   return <Tile {...props} />;
 }
 
-function OtherWork({ full, rows }: { full: boolean; rows: number }) {
+function OtherWork({
+  span,
+  rows,
+  className,
+}: {
+  span: Span;
+  rows: number;
+  className?: string;
+}) {
+  const full = span === "full";
   return (
     <div
       style={rowsStyle(rows)}
       className={cn(
         "order-last flex flex-col gap-2 sm:order-none",
-        full ? SPAN.full : SPAN.narrow,
-        rowSpan
+        SPAN[span],
+        rowSpan,
+        className
       )}
     >
       <span className="pl-1 text-xs font-semibold text-muted-foreground">
@@ -307,10 +326,13 @@ export function WorkBento() {
   const projectCount = DATA.projects.length;
   const [fourth, ...rest] = more;
 
-  // With four case studies both rows zigzag (wide/narrow, then narrow/wide)
-  // and Other work drops to a full-width strip below. With fewer, Other work
-  // sits beside the third case study, or goes full width without one.
-  const otherFull = !third || !!fourth;
+  // With four or more case studies the first row is wide/narrow, the second
+  // splits 50/50, and the rest pair up in halves. An odd one out shares its row
+  // with Other work instead of running full width; otherwise Other work is a
+  // full-width strip below. With fewer, Other work sits beside the third case
+  // study, or goes full width without one.
+  const oddOneOut = rest.length % 2 === 1 && projectCount > 0;
+  const otherFull = !third || (!!fourth && !oddOneOut);
   const otherRows = otherFull
     ? rowsFor(LABEL + Math.ceil(projectCount / 3) * MINI)
     : Math.max(2, rowsFor(LABEL + projectCount * MINI));
@@ -320,7 +342,8 @@ export function WorkBento() {
       className={cn(
         "grid grid-cols-1 gap-3 sm:auto-rows-[158px] sm:grid-cols-6",
         fontInstrument.variable,
-        fontBricolage.variable
+        fontBricolage.variable,
+        fontLilita.variable
       )}
     >
       {first && (
@@ -329,21 +352,31 @@ export function WorkBento() {
       {second && <CaseStudyTile study={second} span="narrow" rows={2} />}
       {fourth ? (
         <>
-          <CaseStudyTile study={third} span="narrow" rows={2} />
-          <CaseStudyTile study={fourth} span="wide" rows={2} />
-          {rest.map((study, i) => (
-            <CaseStudyTile
-              key={study.slug}
-              study={study}
-              span={i === rest.length - 1 && rest.length % 2 === 1 ? "full" : "half"}
-              rows={2}
+          <CaseStudyTile study={third} span="half" rows={2} />
+          <CaseStudyTile study={fourth} span="half" rows={2} />
+          {rest.map((study, i) => {
+            const last = i === rest.length - 1 && rest.length % 2 === 1;
+            return (
+              <CaseStudyTile
+                key={study.slug}
+                study={study}
+                span={last && !oddOneOut ? "full" : "half"}
+                rows={last && oddOneOut ? otherRows : 2}
+              />
+            );
+          })}
+          {projectCount > 0 && (
+            <OtherWork
+              span={oddOneOut ? "half" : "full"}
+              rows={otherRows}
             />
-          ))}
-          {projectCount > 0 && <OtherWork full rows={otherRows} />}
+          )}
         </>
       ) : (
         <>
-          {projectCount > 0 && <OtherWork full={otherFull} rows={otherRows} />}
+          {projectCount > 0 && (
+            <OtherWork span={otherFull ? "full" : "narrow"} rows={otherRows} />
+          )}
           {third && (
             <CaseStudyTile
               study={third}
