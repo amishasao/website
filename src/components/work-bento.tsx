@@ -19,8 +19,8 @@ import Link from "next/link";
 
 // Lays out every case study in CASE_STUDIES plus DATA.projects ("other work").
 // On sm+ it's a 6-column grid: the first two case studies sit side by side,
-// then other work next to the third, so the big tiles zigzag. Any further
-// case studies pair up in halves below, and the last odd one goes full width.
+// then other work next to the third, so the big tiles zigzag. With four or more,
+// the third and fourth split evenly and later pairs run narrow then wide.
 
 const ROW = 158;
 const GAP = 12;
@@ -327,7 +327,7 @@ export function WorkBento() {
   const [fourth, ...rest] = more;
 
   // With four or more case studies the first row is wide/narrow, the second
-  // splits 50/50, and the rest pair up in halves. An odd one out shares its row
+  // splits 50/50, and the rest pair up narrow/wide. An odd one out shares its row
   // with Other work instead of running full width; otherwise Other work is a
   // full-width strip below. With fewer, Other work sits beside the third case
   // study, or goes full width without one.
@@ -360,7 +360,15 @@ export function WorkBento() {
               <CaseStudyTile
                 key={study.slug}
                 study={study}
-                span={last && !oddOneOut ? "full" : "half"}
+                span={
+                  last
+                    ? oddOneOut
+                      ? "half"
+                      : "full"
+                    : i % 2 === 0
+                      ? "narrow"
+                      : "wide"
+                }
                 rows={last && oddOneOut ? otherRows : 2}
               />
             );

@@ -187,6 +187,16 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
   font-weight: 700;
 }
 
+/* Chart colors for validation vs. test, checked for colorblind safety */
+.cs-job-scam {
+  --cs-val: #2f76a8;
+  --cs-test: #e0553d;
+}
+.dark .cs-job-scam {
+  --cs-val: #5b9bd0;
+  --cs-test: #f0664c;
+}
+
 .cs-attune {
   --cs-heading: #1f2724;
   --cs-accent: #7ea8b8;

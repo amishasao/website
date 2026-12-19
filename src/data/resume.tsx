@@ -34,11 +34,14 @@ export const DATA = {
     "TypeScript",
     "JavaScript",
     "Python",
+    "scikit-learn",
+    "pandas",
     "Node.js",
     "HTML/CSS",
     "Git",
 
     // Other
+    "Machine Learning",
     "Generative AI",
     "MCP Servers",
     "Agile Development",

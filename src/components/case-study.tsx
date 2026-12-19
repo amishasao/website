@@ -177,18 +177,20 @@ export function CaseStudyFooter({
     <footer className="flex flex-col gap-6 border-t pt-8 text-sm">
       {credits && <div className="text-xs text-muted-foreground">{credits}</div>}
       <div className="flex flex-col justify-between gap-4 sm:flex-row">
-        <Link
-          href={study.deck}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
-        >
-          {study.deckLabel ?? "View the original presentation in Figma"}
-          <ArrowUpRight className="size-3.5" />
-        </Link>
+        {study.deck && (
+          <Link
+            href={study.deck}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
+          >
+            {study.deckLabel ?? "View the original presentation in Figma"}
+            <ArrowUpRight className="size-3.5" />
+          </Link>
+        )}
         <Link
           href={caseStudyHref(next.slug)}
-          className="inline-flex items-center gap-1 hover:underline"
+          className="inline-flex items-center gap-1 hover:underline sm:ml-auto"
         >
           Next: {next.title.split(":")[0]}
           <ArrowRight className="size-3.5" />

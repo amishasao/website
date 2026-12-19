@@ -21,8 +21,9 @@ export type CaseStudy = {
   dates: string;
   // Cover image: used on the tile and for link previews
   image: string;
-  deck: string;
-  // Footer text for the deck link; defaults to the original presentation
+  // Link in the footer: a deck, prototype or repo. Leave it out to hide the link.
+  deck?: string;
+  // Footer text for that link; defaults to the original presentation
   deckLabel?: string;
   // One line about the product itself, for the homepage tile
   tagline: string;
@@ -90,6 +91,30 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
   },
   {
+    slug: "job-scam-detection",
+    name: "Fraudulent Job Detection",
+    title: "Fraudulent Job Detection: When the Best Model Stops Being the Best",
+    summary:
+      "A machine learning project at Georgia Tech on spotting fake job postings from their wording and metadata, and on what changed when we scored our models on postings they had never seen.",
+    dates: "Fall 2026",
+    image: "/case-studies/job-scam-detection/cover.jpg",
+    // TODO: once the repo is open source, add
+    //   deck: "<GitHub URL>",
+    //   deckLabel: "View the code on GitHub",
+    tagline: "Teaching a model to flag fake job postings, and testing whether it holds up.",
+    role: "Data pipeline & ML modeling",
+    outcome:
+      "On 3,511 unseen postings, our best model caught 121 of 172 scams with 21 false alarms. Average precision was 0.847 and F1 was 0.771, just short of our goals of 0.85 and 0.80.",
+    highlight: "85% precision · 70% recall",
+    // Gold and coral from the site palette, under a plum dot-field cover
+    tile: {
+      band: "#f3e3bd",
+      ink: "#2d2a31",
+      roleChip: { bg: "#2d2a31", ink: "#faf6ec" },
+      highlightChip: { bg: "#c94f37", ink: "#ffffff" },
+    },
+  },
+  {
     slug: "copycat",
     name: "CopyCat",
     title: "Modernizing CopyCat: Accessible ASL Learning Game Onboarding",
@@ -114,6 +139,22 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
   },
   {
+    slug: "attune",
+    name: "ATTUNE",
+    title: "ATTUNE: A Sixth Sense for Conversation",
+    summary:
+      "Designing a real-time conversational awareness app inspired by nunchi, the Korean art of reading the room, at FigBuild 2026.",
+    dates: "March 2026",
+    image: "/case-studies/attune/cover.jpg",
+    deck: "https://www.figma.com/design/ZCfR7YM7K8049JRZOArAqJ/Nunchi-Prototype?node-id=56-426",
+    tagline: "Reading the room, in real time",
+    role: "User researcher & product designer",
+    outcome:
+      "Presented at FigBuild 2026. Feedback from the popular vote now shapes my newer projects.",
+    highlight: "FigBuild 2026",
+    // ATTUNE has its own hand-built tile in work-bento.tsx
+  },
+  {
     slug: "inner-hues",
     name: "Inner Hues",
     title: "Inner Hues: Making Art a Judgment-Free Form of Self-Care",
@@ -135,22 +176,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       highlightChip: { bg: "#c94f37", ink: "#ffffff" },
       font: "instrument",
     },
-  },
-  {
-    slug: "attune",
-    name: "ATTUNE",
-    title: "ATTUNE: A Sixth Sense for Conversation",
-    summary:
-      "Designing a real-time conversational awareness app inspired by nunchi, the Korean art of reading the room, at FigBuild 2026.",
-    dates: "March 2026",
-    image: "/case-studies/attune/cover.jpg",
-    deck: "https://www.figma.com/design/ZCfR7YM7K8049JRZOArAqJ/Nunchi-Prototype?node-id=56-426",
-    tagline: "Reading the room, in real time",
-    role: "User researcher & product designer",
-    outcome:
-      "Presented at FigBuild 2026. Feedback from the popular vote now shapes my newer projects.",
-    highlight: "FigBuild 2026",
-    // ATTUNE has its own hand-built tile in work-bento.tsx
   },
 ];
 
