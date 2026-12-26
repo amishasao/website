@@ -292,6 +292,32 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
   font-weight: 400;
 }
 
+/* Navy, ice blue and amber from the Level of Theory Recommender deck */
+.cs-lot {
+  --cs-heading: #1a2847;
+  --cs-accent: #0e5f73;
+  --cs-panel: #e6edf7;
+  --cs-card: #f3f6fb;
+  --cs-line: #c9d6ea;
+  --cs-caveat: #d9962f;
+  --cs-bar: #0e5f73;
+  --cs-bar-muted: #a9b9d2;
+}
+.dark .cs-lot {
+  --cs-heading: #b9f2ff;
+  --cs-accent: #7fe3f5;
+  --cs-card: #16233f;
+  --cs-line: #2e4470;
+  --cs-caveat: #f5c27a;
+  --cs-bar: #7fe3f5;
+  --cs-bar-muted: #4f6a9a;
+}
+.cs-lot .cs-h2 {
+  font-family: var(--font-advent), var(--font-sans), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
 /* Work tiles stay hidden until WorkReveal animates them in */
 @media (prefers-reduced-motion: no-preference) {
   [data-work-reveal] > :not([data-revealed]) {

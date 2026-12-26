@@ -9,7 +9,7 @@ export type CaseStudyTile = {
   roleChip: { bg: string; ink: string };
   highlightChip: { bg: string; ink: string };
   // Heading style for the tile title; defaults to the site's heading font
-  font?: "heading" | "instrument" | "lilita";
+  font?: "heading" | "instrument" | "lilita" | "advent";
 };
 
 export type CaseStudy = {
@@ -175,6 +175,31 @@ export const CASE_STUDIES: CaseStudy[] = [
       roleChip: { bg: "#2d2a31", ink: "#faf6ec" },
       highlightChip: { bg: "#c94f37", ink: "#ffffff" },
       font: "instrument",
+    },
+  },
+  {
+    slug: "lot-recommender",
+    name: "Level of Theory Recommender",
+    title: "Level of Theory Recommender: A Science Gateway for Quantum Chemistry",
+    summary:
+      "My Georgia Tech undergraduate thesis project: an interactive gateway that helps chemists pick a quantum-chemistry method that fits an accuracy threshold and compute budget, built on a public benchmark of 3,816 molecule pairs.",
+    dates: "Spring - Fall 2026",
+    image: "/case-studies/lot-recommender/cover.jpg",
+    // TODO: once the gateway is on GitHub Pages, add
+    //   deck: "<GitHub Pages URL>",
+    //   deckLabel: "Try the gateway",
+    tagline: "Choosing a quantum-chemistry method by accuracy and cost, with every number labeled.",
+    role: "Researcher & gateway developer",
+    outcome:
+      "A gateway that recommends one of 78 methods for a given error limit and time budget, and explains why. On new chemistry, a search that started from the other benchmarks picked a method that was truly accurate enough in 81% of runs, against 46% for testing the cheapest methods first.",
+    highlight: "78 methods · 3,816 molecule pairs",
+    // Navy, ice blue and cyan from the Level of Theory Recommender deck
+    tile: {
+      band: "#1a2847",
+      ink: "#e6edf7",
+      roleChip: { bg: "#e6edf7", ink: "#1a2847" },
+      highlightChip: { bg: "#7fe3f5", ink: "#0e182e" },
+      font: "advent",
     },
   },
 ];

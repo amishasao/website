@@ -1,4 +1,5 @@
 import {
+  fontAdvent,
   fontBricolage,
   fontInstrument,
   fontLilita,
@@ -104,6 +105,10 @@ function PhotoTile({ study, span, rows }: TileProps) {
         </span>
         {colors.font === "instrument" ? (
           <h3 className="font-[family-name:var(--font-instrument)] text-[32px] italic leading-none">
+            {study.name}
+          </h3>
+        ) : colors.font === "advent" ? (
+          <h3 className="font-[family-name:var(--font-advent)] text-[26px] font-semibold leading-tight">
             {study.name}
           </h3>
         ) : colors.font === "lilita" ? (
@@ -343,7 +348,8 @@ export function WorkBento() {
         "grid grid-cols-1 gap-3 sm:auto-rows-[158px] sm:grid-cols-6",
         fontInstrument.variable,
         fontBricolage.variable,
-        fontLilita.variable
+        fontLilita.variable,
+        fontAdvent.variable
       )}
     >
       {first && (

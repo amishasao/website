@@ -37,3 +37,10 @@ export const fontLilita = localFont({
   weight: "400",
   variable: "--font-lilita",
 });
+
+// Thin, techy display face from the Level of Theory Recommender deck
+export const fontAdvent = localFont({
+  src: "../app/fonts/AdventPro-Variable.woff2",
+  weight: "400 700",
+  variable: "--font-advent",
+});
